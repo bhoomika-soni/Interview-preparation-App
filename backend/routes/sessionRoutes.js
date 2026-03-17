@@ -1,0 +1,14 @@
+const express = require('express');
+const router = express.Router();
+const {createSession, getSessionById, getMySessions, deleteSession } = require('../controllers/sessionController');
+const { protect } = require('../middlewares/authMiddleware');
+
+
+router.post('/create', protect, createSession);
+router.get('/my-sessions', protect, getMySessions);
+router.get('/:id', protect, getSessionById);
+router.delete('/:id', protect, deleteSession);
+
+// console.log("loaded successfully ")
+
+module.exports = router;
